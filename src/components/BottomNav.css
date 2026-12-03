@@ -1,0 +1,40 @@
+.bottom-nav {
+    min-height: 66px;
+    padding: 7px 8px max(7px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line);
+    background: var(--surface)
+}
+
+.nav-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--subtle);
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    font-size: 10px
+}
+
+.nav-item.active {
+    color: var(--blue-bright)
+}
+
+.nav-item.active:before {
+    position: absolute;
+    top: -7px;
+    width: 38px;
+    height: 2px;
+    content: "";
+    background: var(--blue-bright)
+}
+
+.nav-item:hover {
+    padding-block: 4px;
+    background: var(--surface-hover)
+}

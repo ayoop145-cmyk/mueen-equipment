@@ -1,0 +1,483 @@
+.notification-count {
+    position: absolute;
+    top: -6px;
+    inset-inline-end: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    background: #ee4159;
+    border: 2px solid #070d19;
+    border-radius: 12px;
+    animation: notification-arrive .72s cubic-bezier(.2, .8, .2, 1) both
+}
+
+:root[data-theme=light] .notification-count {
+    border-color: #078bc8
+}
+
+.notification-button.has-unread {
+    animation: notification-wiggle .7s ease-out
+}
+
+@keyframes notification-arrive {
+    0% {
+        transform: translateY(0) scale(1)
+    }
+
+    27% {
+        transform: translateY(-4px) scale(1.32)
+    }
+
+    54% {
+        transform: translateY(1px) scale(.93)
+    }
+
+    78% {
+        transform: translateY(-1px) scale(1.08)
+    }
+
+    to {
+        transform: translateY(0) scale(1)
+    }
+}
+
+@keyframes notification-wiggle {
+
+    0%,
+    to {
+        transform: translateY(0) scale(1)
+    }
+
+    35% {
+        transform: translateY(-3px) scale(1.12) rotate(-8deg)
+    }
+
+    70% {
+        transform: translateY(1px) scale(.98) rotate(5deg)
+    }
+}
+
+.sheet-backdrop,
+.notification-backdrop {
+    position: fixed;
+    z-index: 40;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: #020711a8;
+    animation: backdrop-in .45s ease both
+}
+
+.bottom-sheet {
+    position: relative;
+    width: min(100%, 600px);
+    padding: 15px 24px max(28px, env(safe-area-inset-bottom));
+    color: var(--text);
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 23px 23px 0 0;
+    box-shadow: 0 -16px 70px #0008;
+    text-align: center;
+    animation: sheet-rise .72s cubic-bezier(.16, 1, .3, 1) both
+}
+
+.request-detail-sheet {
+    width: min(calc(100% - 24px), 410px);
+    max-height: calc(100dvh - 24px);
+    margin-bottom: 12px;
+    overflow-y: auto;
+    padding: 16px;
+    border-bottom: 1px solid var(--line);
+    border-radius: 24px;
+    text-align: start
+}
+
+.detail-topline {
+    min-height: 65px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    direction: ltr
+}
+
+.request-detail-sheet .sheet-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0
+}
+
+.request-detail-sheet .sheet-close {
+    position: static
+}
+
+.request-detail-content h2 {
+    margin: 17px 0 0;
+    font-size: 17px;
+    line-height: 1.4
+}
+
+.detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    direction: ltr
+}
+
+.ownership-badge {
+    min-height: 25px;
+    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--green);
+    border-radius: 15px;
+    background: var(--green-soft);
+    font-size: 10px;
+    line-height: 1.3
+}
+
+.condition-badge {
+    padding: 4px 9px;
+    color: var(--muted);
+    border-radius: 15px;
+    background: var(--surface-input);
+    font-size: 10px
+}
+
+.bottom-sheet .detail-description {
+    margin: 15px 0 17px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8
+}
+
+.item-checklist {
+    margin: 0;
+    padding: 10px 11px;
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 17px
+}
+
+.item-checklist li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 11px
+}
+
+.item-checklist li svg {
+    flex: 0 0 auto;
+    color: var(--green)
+}
+
+.detail-meta {
+    margin: 16px 1px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    direction: ltr
+}
+
+.detail-meta>span {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px
+}
+
+.detail-meta time {
+    flex: 0 0 auto
+}
+
+.contact-notice {
+    padding: 8px 10px;
+    background: var(--blue-soft);
+    border-radius: 10px
+}
+
+.sheet-actions {
+    display: flex;
+    flex-direction: row;
+    direction: ltr;
+    gap: 9px
+}
+
+.chat-action {
+    width: 48px;
+    min-width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--blue-bright);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: var(--surface)
+}
+
+.request-detail-sheet .confirm-request {
+    width: auto;
+    min-height: 48px;
+    flex: 1;
+    margin: 0
+}
+
+.sheet-handle {
+    width: 42px;
+    height: 4px;
+    margin: 0 auto 17px;
+    border-radius: 4px;
+    background: #53657e
+}
+
+.sheet-close {
+    position: absolute;
+    top: 15px;
+    inset-inline-end: 17px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface)
+}
+
+.sheet-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    color: var(--blue-bright);
+    background: var(--blue-soft);
+    border-radius: 18px
+}
+
+.bottom-sheet h2 {
+    margin: 0 0 8px;
+    font-size: 18px
+}
+
+.bottom-sheet p {
+    margin: 8px auto;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.65
+}
+
+.bottom-sheet .sheet-item-name {
+    color: var(--text);
+    font-weight: 600
+}
+
+.success-content {
+    padding-top: 7px;
+    text-align: center
+}
+
+.success-icon {
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    background: var(--green-soft);
+    border: 1px solid #2cbd8a70;
+    border-radius: 50%;
+    animation: success-pop .55s cubic-bezier(.2, .8, .2, 1) both
+}
+
+@keyframes success-pop {
+    0% {
+        opacity: 0;
+        transform: scale(.65)
+    }
+
+    75% {
+        transform: scale(1.12)
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1)
+    }
+}
+
+@keyframes sheet-rise {
+    0% {
+        opacity: .6;
+        transform: translateY(100%)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@keyframes backdrop-in {
+    0% {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.notification-backdrop {
+    align-items: flex-start;
+    padding: 12px
+}
+
+.notification-panel {
+    width: min(100%, 470px);
+    max-height: min(76dvh, 600px);
+    margin-inline-start: auto;
+    overflow: auto;
+    color: var(--text);
+    background: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: 0 18px 55px #0008;
+    animation: notification-panel-in .38s cubic-bezier(.2, .8, .2, 1) both
+}
+
+.notification-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--surface-raised);
+    border-bottom: 1px solid var(--line)
+}
+
+.notification-heading h2 {
+    margin: 0;
+    font-size: 15px
+}
+
+.notification-heading .sheet-close {
+    position: static;
+    width: 31px;
+    height: 31px
+}
+
+.notification-list {
+    padding: 8px;
+    display: grid;
+    gap: 6px
+}
+
+.notification-row {
+    padding: 11px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    transition: padding .2s ease, background .2s ease, box-shadow .2s ease
+}
+
+.notification-row:hover {
+    padding: 13px;
+    background: var(--surface-hover);
+    border-color: var(--line);
+    box-shadow: 0 0 22px #078bd01b
+}
+
+.notification-item-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px
+}
+
+.notification-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+    text-align: start
+}
+
+.notification-copy strong {
+    font-size: 12px
+}
+
+.notification-copy span {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap
+}
+
+.notification-copy small {
+    color: var(--subtle);
+    font-size: 10px
+}
+
+.notification-new-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    margin-inline-start: auto;
+    border-radius: 50%;
+    background: var(--blue-bright)
+}
+
+.empty-notifications {
+    min-height: 210px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center
+}
+
+.empty-notifications h3 {
+    margin: 12px 0 4px;
+    font-size: 14px
+}
+
+.empty-notifications p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px
+}
+
+@keyframes notification-panel-in {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px) scale(.98)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1)
+    }
+}
